@@ -1,0 +1,506 @@
+* {
+  box-sizing: border-box;
+}
+
+/* 기분 색(--main, --bg)이 바뀔 때 부드럽게 변하도록 CSS 변수를 등록합니다. */
+@property --main {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff9800;
+}
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff9800;
+}
+@property --page {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+/* 밝은 모드 기본 색 (테마 색은 여기서만 관리합니다) */
+:root {
+  --main: #ff9800; /* 주색(오렌지): 상단 띠, 강조 버튼 */
+  --bg: #ff9800; /* 기분 색: 배경 위쪽 */
+  --page: #ffffff; /* 배경 아래쪽 */
+  --card: #ffffff;
+  --text: #222222;
+  --sub: #555555;
+  --surface: #ffffff; /* 하단 메뉴 배경 */
+}
+
+/* 다크 모드: 직접 고른 경우 */
+html[data-theme='dark'] {
+  --page: #121212;
+  --card: #1e1e1e;
+  --text: #f5f5f5;
+  --sub: #bbbbbb;
+  --surface: #1a1a1a;
+}
+
+/* 자동: 기기 설정이 다크일 때만 다크 색을 씁니다. */
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] {
+    --page: #121212;
+    --card: #1e1e1e;
+    --text: #f5f5f5;
+    --sub: #bbbbbb;
+    --surface: #1a1a1a;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Malgun Gothic', sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+/* 기분 색(--bg)이 위에서 아래로 페이지 색까지 부드럽게 퍼지는 배경 */
+.app {
+  min-height: 100vh;
+  padding: 0 0 84px; /* 모바일 하단 메뉴 높이만큼 여백 */
+  color: var(--text);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 40%, var(--page)) 0%, var(--page) 65%);
+  transition: --bg 0.6s ease, --main 0.6s ease, --page 0.4s ease, color 0.4s ease;
+}
+
+/* 상단 주색 띠: 기분을 고르면 색이 바뀝니다. */
+.top-band {
+  height: 6px;
+  background: var(--main);
+}
+
+/* 상단 바: 로고 + (데스크톱에서만) 메뉴 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  color: var(--main);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+h1 {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 기분 선택 버튼 */
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 16px 8px;
+}
+
+.mood {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mood.active {
+  background: var(--main);
+  color: #fff;
+}
+
+/* 메뉴 버튼(하단·상단 공통) */
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sub);
+}
+
+.tab-btn.active {
+  color: var(--main);
+  font-weight: 700;
+}
+
+.tabs-desktop {
+  display: none;
+  gap: 6px;
+}
+
+/* 하단 메뉴: 모바일에서만 화면 아래에 고정 */
+.tabs-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  background: var(--surface);
+  box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.tabs-bottom .tab-btn {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+/* 홈 상단: 제목 + 버튼 */
+.home-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.home-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--main);
+  color: #fff;
+}
+
+.danger-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #e53935;
+  color: #fff;
+}
+
+/* 검색 입력줄 */
+.search-form {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+  margin: 12px auto;
+  padding: 0 16px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--sub);
+  border-radius: 999px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.search-form button {
+  background: var(--main);
+  color: #fff;
+}
+
+/* 플레이 리스트 시작 버튼 */
+.playlist-start {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+/* 플레이 리스트 패널: 화면 아래쪽에 고정되어 하단 메뉴 바로 위에 떠 있습니다. */
+.playlist {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 76px; /* 모바일 하단 메뉴(약 68px) 바로 위 */
+  z-index: 15; /* 하단 메뉴(10)보다 위, 서랍(20·30)보다 아래 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% - 24px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.playlist-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.playlist-info img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+}
+
+.playlist-info p {
+  margin: 2px 0;
+  color: var(--sub);
+}
+
+.playlist-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.playlist-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 플레이 리스트 닫기 버튼: 데스크톱에서도 보이도록 icon-only 와 분리 */
+.playlist-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+}
+
+/* 플레이 리스트가 열려 있으면 마지막 카드가 패널 뒤에 가리지 않도록 아래 여백을 늘립니다. */
+.app:has(.playlist) main {
+  padding-bottom: 150px;
+}
+
+/* 햄버거 버튼: 아이콘만 있는 둥근 버튼 (모바일에서만 보임) */
+.icon-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+}
+
+/* 햄버거 서랍 뒤의 어두운 막 */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 20;
+}
+
+/* 오른쪽에서 열리는 서랍(설정 포함) */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(300px, 85vw);
+  padding: 16px 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.drawer-section {
+  padding: 14px 0;
+  border-top: 1px solid var(--sub);
+}
+
+.drawer-section h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--sub);
+}
+
+.drawer-section input[type='range'] {
+  width: 100%;
+  accent-color: var(--main);
+}
+
+/* 테마 선택 버튼 3개 */
+.theme-group {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  font-size: 13px;
+  background: var(--page);
+  color: var(--text);
+  border: 1px solid var(--sub);
+}
+
+.theme-btn.active {
+  background: var(--main);
+  color: #fff;
+  border-color: var(--main);
+}
+
+/* 데스크톱(넓은 화면): 상단 메뉴 보이고, 하단 메뉴 숨김 */
+@media (min-width: 768px) {
+  .icon-only {
+    display: none;
+  }
+
+  .tabs-desktop {
+    display: flex;
+  }
+
+  .tabs-bottom {
+    display: none;
+  }
+
+  .app {
+    padding-bottom: 0;
+  }
+
+  /* 데스크톱에는 하단 메뉴가 없으므로 패널을 화면 맨 아래에 붙입니다. */
+  .playlist {
+    bottom: 16px;
+  }
+
+  .app:has(.playlist) main {
+    padding-bottom: 110px;
+  }
+}
+
+main {
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+h2 {
+  text-align: center;
+  font-size: 20px;
+}
+
+.status {
+  text-align: center;
+  color: var(--sub);
+}
+
+.status.error {
+  color: #c62828;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.info h3 {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+.info p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.info .album {
+  font-size: 12px;
+  color: var(--sub);
+  opacity: 0.8;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.play-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--main);
+  color: #fff;
+}
+
+.fav {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  color: var(--main);
+}
+
+.fav.active {
+  background: var(--main);
+  color: #fff;
+}
